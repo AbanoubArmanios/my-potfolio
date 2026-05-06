@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Abanoub Armanios — Learning Experience Designer specializing in game-based learning, business simulations, and gamified development programs.">
+<title>Abanoub Armanios | Learning Architect — Quest Log</title>
+
+<!-- Fonts: Audiowide (display, gamer), Outfit (body), JetBrains Mono (mono/HUD) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CORE TOKENS
+   ============================================================ */
+:root{
+  --bg-0:#06070d;
+  --bg-1:#0b0d18;
+  --bg-2:#11142a;
+  --bg-card:rgba(17,20,42,.65);
+  --grid-line:rgba(122,140,255,.07);
+
+  --ink-0:#f4f6ff;
+  --ink-1:#c8cbe6;
+  --ink-2:#7c83ad;
+  --ink-3:#4f5683;
+
+  /* Neon palette */
+  --neon-cyan:#26f5ff;
+  --neon-magenta:#ff3da5;
+  --neon-gold:#ffcc3d;
+  --neon-violet:#8a5cff;
+  --neon-green:#3dffa0;
+
+  --border-soft:rgba(122,140,255,.18);
+  --border-glow:rgba(38,245,255,.45);
+
+  --font-display:'Audiowide', 'Press Start 2P', system-ui, sans-serif;
+  --font-pixel:'Press Start 2P', monospace;
+  --font-body:'Outfit', system-ui, sans-serif;
+  --font-mono:'JetBrains Mono', ui-monospace, monospace;
+
+  --maxw:1240px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg-0);
+  color:var(--ink-1);
+  font-family:var(--font-body);
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
+}
+
+/* Background grid + glow atmosphere */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+  z-index:0;
+  mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(138,92,255,.18), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 20%, rgba(38,245,255,.12), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255,61,165,.10), transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Subtle noise grain */
+.noise{
+  position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.04;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+main, nav, header, section, footer{position:relative;z-index:2}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;
+  z-index:50;
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  background:rgba(6,7,13,.75);
+  border-bottom:1px solid var(--border-soft);
+}
+.nav{
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;
+}
+.brand{
+  font-family:var(--font-display);
+  font-size:18px;letter-spacing:1.5px;
+  color:var(--ink-0);
+  text-decoration:none;
+  display:flex;align-items:center;gap:12px;
+}
+.brand .logo-mark{
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  border:1.5px solid var(--neon-cyan);
+  border-radius:6px;
+  color:var(--neon-cyan);
+  font-family:var(--font-pixel);
+  font-size:13px;
+  box-shadow:0 0 18px rgba(38,245,255,.35), inset 0 0 12px rgba(38,245,255,.12);
+}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{
+  color:var(--ink-2);text-decoration:none;
+  font-size:13px;font-weight:500;letter-spacing:.5px;
+  padding:8px 14px;border-radius:6px;
+  text-transform:uppercase;
+  transition:color .25s, background .25s;
+}
+.nav-links a:hover{color:var(--neon-cyan);background:rgba(38,245,255,.06)}
+.nav-cta{
+  font-family:var(--font-display);
+  font-size:11px;letter-spacing:1.2px;
+  padding:10px 16px !important;
+  border:1px solid var(--neon-magenta);
+  color:var(--neon-magenta) !important;
+  border-radius:6px;
+}
+.nav-cta:hover{
+  background:var(--neon-magenta) !important;
+  color:#0b0d18 !important;
+  box-shadow:0 0 22px rgba(255,61,165,.55);
+}
+.menu-toggle{display:none;background:none;border:none;color:var(--ink-0);cursor:pointer;padding:6px}
+.menu-toggle svg{width:24px;height:24px}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 28px 80px;
+  position:relative;
+}
+.hero-inner{
+  max-width:var(--maxw);margin:0 auto;
+  display:grid;
+  grid-template-columns:1.2fr .85fr;
+  gap:60px;align-items:center;width:100%;
+}
+
+.hud-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);
+  font-size:11.5px;color:var(--neon-cyan);
+  letter-spacing:2px;text-transform:uppercase;
+  padding:6px 12px;
+  border:1px solid rgba(38,245,255,.35);
+  background:rgba(38,245,255,.06);
+  border-radius:4px;
+  margin-bottom:28px;
+}
+.hud-tag .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--neon-cyan);
+  box-shadow:0 0 12px var(--neon-cyan);
+  animation:pulse 1.6s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+h1.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(44px,7vw,84px);
+  line-height:.95;
+  color:var(--ink-0);
+  margin-bottom:22px;
+  letter-spacing:-.5px;
+}
+h1.hero-title .glitch{
+  background:linear-gradient(90deg,var(--neon-cyan),var(--neon-magenta) 60%,var(--neon-gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(38,245,255,.25));
+}
+.hero-sub{
+  font-family:var(--font-mono);font-size:13px;
+  color:var(--neon-gold);letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.hero-lede{
+  font-size:17.5px;color:var(--ink-1);
+  max-width:560px;margin-bottom:36px;line-height:1.65;
+}
+
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.btn{
+  font-family:var(--font-display);
+  font-size:12px;letter-spacing:1.5px;
+  padding:14px 24px;
+  border-radius:6px;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;
+  cursor:pointer;
+  transition:transform .2s, box-shadow .25s, background .25s;
+  border:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--neon-cyan),var(--neon-violet));
+  color:#06070d;
+  box-shadow:0 0 24px rgba(38,245,255,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(38,245,255,.7)}
+.btn-ghost{
+  background:transparent;color:var(--ink-0);
+  border:1px solid var(--border-soft);
+}
+.btn-ghost:hover{border-color:var(--neon-magenta);color:var(--neon-magenta);box-shadow:0 0 18px rgba(255,61,165,.25)}
+
+.btn .arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+
+.hero-stats{
+  display:flex;gap:28px;flex-wrap:wrap;
+  padding-top:28px;
+  border-top:1px dashed var(--border-soft);
+}
+.hero-stat .num{
+  font-family:var(--font-display);
+  font-size:30px;color:var(--neon-cyan);
+  line-height:1;
+}
+.hero-stat .lbl{
+  font-family:var(--font-mono);
+  font-size:10.5px;color:var(--ink-2);
+  letter-spacing:1.5px;text-transform:uppercase;margin-top:6px;
+}
+
+/* Player card */
+.player-card{
+  position:relative;
+  background:linear-gradient(160deg,rgba(17,20,42,.95),rgba(11,13,24,.92));
+  border:1px solid var(--border-soft);
+  border-radius:14px;
+  padding:26px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(38,245,255,.06) inset;
+}
+.player-card::before{
+  content:"";
+  position:absolute;inset:-2px;
+  background:linear-gradient(135deg,var(--neon-cyan),transparent 30%,transparent 70%,var(--neon-magenta));
+  border-radius:14px;
+  z-index:-1;
+  opacity:.5;
+  filter:blur(2px);
+}
+.player-card .hud-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--font-mono);
+  font-size:10.5px;color:var(--ink-2);
+  letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.player-card .hud-row .live{
+  color:var(--neon-green);display:inline-flex;align-items:center;gap:6px;
+}
+.player-card .hud-row .live::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--neon-green);box-shadow:0 0 10px var(--neon-green);
+  animation:pulse 1.6s infinite;
+}
+
+.avatar-frame{
+  position:relative;width:100%;aspect-ratio:1;
+  border-radius:10px;overflow:hidden;
+  margin-bottom:18px;
+  border:1px solid rgba(38,245,255,.25);
+}
+.avatar-frame img{
+  width:100%;height:100%;object-fit:cover;
+  filter:saturate(1.05) contrast(1.02);
+}
+.avatar-frame::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,transparent 60%,rgba(6,7,13,.85)),
+    repeating-linear-gradient(0deg,rgba(38,245,255,.05) 0 2px,transparent 2px 4px);
+  pointer-events:none;
+}
+.avatar-frame .corner{
+  position:absolute;width:20px;height:20px;
+  border:2px solid var(--neon-cyan);
+}
+.avatar-frame .corner.tl{top:8px;left:8px;border-right:none;border-bottom:none}
+.avatar-frame .corner.tr{top:8px;right:8px;border-left:none;border-bottom:none}
+.avatar-frame .corner.bl{bottom:8px;left:8px;border-right:none;border-top:none}
+.avatar-frame .corner.br{bottom:8px;right:8px;border-left:none;border-top:none}
+
+.player-name{
+  font-family:var(--font-display);
+  font-size:22px;color:var(--ink-0);
+  letter-spacing:.5px;
+  margin-bottom:4px;
+}
+.player-class{
+  font-family:var(--font-mono);font-size:11px;
+  color:var(--neon-cyan);letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.stat-block{margin-top:14px}
+.stat{margin-bottom:10px}
+.stat-head{
+  display:flex;justify-content:space-between;
+  font-family:var(--font-mono);
+  font-size:10px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--ink-2);margin-bottom:4px;
+}
+.stat-head span:last-child{color:var(--neon-gold)}
+.bar{
+  height:6px;border-radius:3px;
+  background:rgba(122,140,255,.1);overflow:hidden;
+  position:relative;
+}
+.bar::after{
+  content:"";position:absolute;inset:0;
+  width:var(--p,80%);
+  background:linear-gradient(90deg,var(--neon-cyan),var(--neon-magenta));
+  box-shadow:0 0 12px rgba(38,245,255,.45);
+  animation:fill 1.4s ease-out forwards;
+  transform-origin:left;
+}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ============================================================
+   SECTION SHELLS
+   ============================================================ */
+section{padding:110px 28px;position:relative}
+.section-inner{max-width:var(--maxw);margin:0 auto}
+
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:11.5px;
+  color:var(--neon-cyan);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:18px;
+}
+.section-eyebrow::before{
+  content:">";color:var(--neon-magenta);font-weight:700;
+}
+.section-eyebrow .badge{
+  background:rgba(38,245,255,.08);
+  border:1px solid rgba(38,245,255,.3);
+  padding:3px 8px;border-radius:4px;
+  font-size:10px;
+}
+
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(34px,5vw,54px);
+  color:var(--ink-0);
+  line-height:1;letter-spacing:-.5px;
+  margin-bottom:22px;
+  max-width:780px;
+}
+.section-title .accent{color:var(--neon-magenta)}
+
+.section-lede{
+  font-size:17px;color:var(--ink-1);
+  max-width:680px;margin-bottom:60px;line-height:1.7;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 50%, rgba(138,92,255,.10), transparent 60%);
+}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;
+}
+.about-prose p{margin-bottom:18px;color:var(--ink-1);font-size:16px}
+.about-prose p:first-of-type{font-size:18px;color:var(--ink-0);font-weight:500}
+.about-prose .signature{
+  font-family:var(--font-mono);font-size:11.5px;
+  color:var(--neon-gold);letter-spacing:1.5px;text-transform:uppercase;
+  margin-top:24px;display:inline-block;
+  padding:6px 12px;border:1px dashed rgba(255,204,61,.4);border-radius:4px;
+}
+
+/* Quest Pillars */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pillar{
+  position:relative;
+  background:var(--bg-card);
+  border:1px solid var(--border-soft);
+  border-radius:10px;padding:20px;
+  transition:border-color .25s, transform .25s;
+}
+.pillar:hover{border-color:var(--neon-cyan);transform:translateY(-3px)}
+.pillar .icon{
+  width:38px;height:38px;border-radius:8px;
+  display:grid;place-items:center;margin-bottom:14px;
+  background:rgba(38,245,255,.08);
+  border:1px solid rgba(38,245,255,.25);
+  color:var(--neon-cyan);
+}
+.pillar .icon svg{width:20px;height:20px}
+.pillar h3{
+  font-family:var(--font-display);font-size:14px;
+  color:var(--ink-0);margin-bottom:6px;letter-spacing:.5px;
+}
+.pillar p{font-size:13px;color:var(--ink-2);line-height:1.55}
+
+/* ============================================================
+   SERVICES — SKILL TREE
+   ============================================================ */
+.services{
+  background:linear-gradient(180deg,transparent,rgba(11,13,24,.8),transparent);
+}
+.skill-tree{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.skill{
+  position:relative;
+  background:var(--bg-card);
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+  padding:28px;
+  overflow:hidden;
+  transition:border-color .3s, transform .3s;
+  display:flex;flex-direction:column;
+  min-height:240px;
+}
+.skill::before{
+  content:"";position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent,var(--neon-cyan)),transparent);
+  opacity:.6;
+}
+.skill:hover{
+  border-color:var(--accent,var(--neon-cyan));
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px rgba(0,0,0,.4);
+}
+.skill .skill-num{
+  font-family:var(--font-mono);font-size:11px;
+  color:var(--ink-3);letter-spacing:1.5px;
+  margin-bottom:14px;
+}
+.skill .skill-icon{
+  width:46px;height:46px;border-radius:10px;
+  display:grid;place-items:center;
+  background:rgba(38,245,255,.06);
+  border:1px solid var(--accent,var(--neon-cyan));
+  color:var(--accent,var(--neon-cyan));
+  margin-bottom:18px;
+}
+.skill .skill-icon svg{width:22px;height:22px}
+.skill h3{
+  font-family:var(--font-display);font-size:17px;
+  color:var(--ink-0);margin-bottom:10px;letter-spacing:.3px;
+  line-height:1.2;
+}
+.skill p{font-size:14px;color:var(--ink-2);line-height:1.6;flex:1}
+.skill .level{
+  margin-top:18px;
+  font-family:var(--font-mono);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--accent,var(--neon-cyan));
+  padding-top:14px;
+  border-top:1px dashed var(--border-soft);
+}
+
+.skill[data-c="2"]{--accent:var(--neon-magenta)}
+.skill[data-c="3"]{--accent:var(--neon-gold)}
+.skill[data-c="4"]{--accent:var(--neon-green)}
+.skill[data-c="5"]{--accent:var(--neon-violet)}
+.skill[data-c="6"]{--accent:var(--neon-cyan)}
+
+/* ============================================================
+   QUEST LOG (Portfolio)
+   ============================================================ */
+.quests{position:relative}
+.quest-filter{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;
+}
+.qfilter{
+  font-family:var(--font-mono);font-size:11px;
+  letter-spacing:1.2px;text-transform:uppercase;
+  padding:8px 14px;border-radius:6px;
+  background:rgba(122,140,255,.04);
+  color:var(--ink-2);
+  border:1px solid var(--border-soft);
+  cursor:pointer;
+  transition:all .2s;
+}
+.qfilter:hover{color:var(--ink-0);border-color:var(--neon-cyan)}
+.qfilter.active{
+  color:var(--neon-cyan);border-color:var(--neon-cyan);
+  background:rgba(38,245,255,.08);
+  box-shadow:0 0 12px rgba(38,245,255,.2);
+}
+
+.quest-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:18px;
+}
+
+.quest{
+  position:relative;
+  border-radius:14px;overflow:hidden;
+  background:var(--bg-card);
+  border:1px solid var(--border-soft);
+  transition:transform .35s, border-color .35s;
+  display:flex;flex-direction:column;
+  min-height:280px;
+}
+.quest:hover{
+  transform:translateY(-5px);
+  border-color:var(--accent,var(--neon-cyan));
+}
+.quest-img{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:linear-gradient(135deg,#0e1126,#1a1f3d);
+}
+.quest-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease, filter .35s;
+  filter:saturate(.95) brightness(.92);
+}
+.quest:hover .quest-img img{transform:scale(1.05);filter:saturate(1.1) brightness(1)}
+.quest-img::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(6,7,13,.7));
+  pointer-events:none;
+}
+
+.quest-tag{
+  position:absolute;top:12px;left:12px;
+  font-family:var(--font-mono);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 10px;border-radius:4px;
+  background:rgba(6,7,13,.85);
+  border:1px solid var(--accent,var(--neon-cyan));
+  color:var(--accent,var(--neon-cyan));
+  z-index:2;
+  backdrop-filter:blur(6px);
+}
+.quest-rarity{
+  position:absolute;top:12px;right:12px;
+  font-family:var(--font-pixel);font-size:8px;
+  letter-spacing:1px;color:var(--neon-gold);
+  background:rgba(6,7,13,.85);
+  padding:5px 8px;border-radius:4px;
+  border:1px solid rgba(255,204,61,.4);
+  z-index:2;
+}
+
+.quest-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.quest-title{
+  font-family:var(--font-display);font-size:18px;
+  color:var(--ink-0);letter-spacing:.3px;line-height:1.25;
+  margin-bottom:10px;
+}
+.quest-desc{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:14px;flex:1}
+.quest-meta{
+  display:flex;gap:6px;flex-wrap:wrap;
+  padding-top:14px;border-top:1px dashed var(--border-soft);
+}
+.quest-meta span{
+  font-family:var(--font-mono);font-size:10px;
+  letter-spacing:1px;text-transform:uppercase;
+  color:var(--ink-2);
+  padding:3px 7px;
+  background:rgba(122,140,255,.06);
+  border-radius:3px;
+}
+
+/* Quest sizes */
+.q-large{grid-column:span 7}
+.q-medium{grid-column:span 5}
+.q-small{grid-column:span 4}
+.q-wide{grid-column:span 8}
+.q-narrow{grid-column:span 4}
+
+.quest[data-c="2"]{--accent:var(--neon-magenta)}
+.quest[data-c="3"]{--accent:var(--neon-gold)}
+.quest[data-c="4"]{--accent:var(--neon-green)}
+.quest[data-c="5"]{--accent:var(--neon-violet)}
+
+/* Featured glow */
+.quest.featured::before{
+  content:"";position:absolute;inset:-1px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--neon-cyan),transparent 40%,transparent 60%,var(--neon-magenta));
+  z-index:-1;opacity:.4;
+  filter:blur(3px);
+}
+
+/* ============================================================
+   EXPERIENCE — LEVEL PROGRESSION
+   ============================================================ */
+.experience{
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 50%, rgba(255,61,165,.08), transparent 60%);
+}
+.timeline{
+  position:relative;
+  padding-left:60px;
+}
+.timeline::before{
+  content:"";position:absolute;
+  left:21px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--neon-cyan),var(--neon-magenta) 50%,var(--neon-violet));
+  opacity:.4;
+}
+.lvl{
+  position:relative;
+  margin-bottom:38px;
+  padding:22px 26px;
+  background:var(--bg-card);
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+  transition:border-color .3s, transform .3s;
+}
+.lvl:hover{border-color:var(--neon-cyan);transform:translateX(6px)}
+.lvl::before{
+  content:"";position:absolute;
+  left:-46px;top:24px;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--bg-0);
+  border:2px solid var(--neon-cyan);
+  box-shadow:0 0 14px rgba(38,245,255,.5);
+}
+.lvl::after{
+  content:"";position:absolute;
+  left:-37px;top:33px;width:18px;height:2px;
+  background:var(--neon-cyan);opacity:.4;
+}
+.lvl[data-c="2"]::before{border-color:var(--neon-magenta);box-shadow:0 0 14px rgba(255,61,165,.5)}
+.lvl[data-c="2"]::after{background:var(--neon-magenta)}
+.lvl[data-c="3"]::before{border-color:var(--neon-gold);box-shadow:0 0 14px rgba(255,204,61,.5)}
+.lvl[data-c="3"]::after{background:var(--neon-gold)}
+.lvl[data-c="4"]::before{border-color:var(--neon-violet);box-shadow:0 0 14px rgba(138,92,255,.5)}
+.lvl[data-c="4"]::after{background:var(--neon-violet)}
+
+.lvl-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:10px;margin-bottom:8px;
+}
+.lvl-num{
+  font-family:var(--font-pixel);font-size:9px;
+  color:var(--neon-cyan);letter-spacing:1px;
+  margin-bottom:6px;
+}
+.lvl[data-c="2"] .lvl-num{color:var(--neon-magenta)}
+.lvl[data-c="3"] .lvl-num{color:var(--neon-gold)}
+.lvl[data-c="4"] .lvl-num{color:var(--neon-violet)}
+
+.lvl h3{
+  font-family:var(--font-display);font-size:20px;
+  color:var(--ink-0);letter-spacing:.3px;
+}
+.lvl .role{
+  font-family:var(--font-mono);font-size:11.5px;
+  color:var(--neon-cyan);letter-spacing:1.2px;
+  margin-bottom:8px;
+}
+.lvl[data-c="2"] .role{color:var(--neon-magenta)}
+.lvl[data-c="3"] .role{color:var(--neon-gold)}
+.lvl[data-c="4"] .role{color:var(--neon-violet)}
+
+.lvl .date{
+  font-family:var(--font-mono);font-size:11px;
+  color:var(--ink-2);letter-spacing:1px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.lvl ul{list-style:none;padding:0;margin-top:10px}
+.lvl ul li{
+  position:relative;padding-left:18px;
+  font-size:14px;color:var(--ink-1);line-height:1.6;
+  margin-bottom:6px;
+}
+.lvl ul li::before{
+  content:"▸";position:absolute;left:0;top:0;
+  color:var(--neon-cyan);
+}
+
+/* ============================================================
+   ARSENAL (tools / clients)
+   ============================================================ */
+.arsenal{
+  border-top:1px solid var(--border-soft);
+  border-bottom:1px solid var(--border-soft);
+  background:rgba(11,13,24,.5);
+}
+.arsenal-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+.arsenal-block h4{
+  font-family:var(--font-display);font-size:14px;
+  color:var(--ink-0);letter-spacing:1px;margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.arsenal-block h4::before{
+  content:"";width:8px;height:8px;
+  background:var(--neon-cyan);border-radius:50%;
+  box-shadow:0 0 10px var(--neon-cyan);
+}
+.arsenal-block.b2 h4::before{background:var(--neon-magenta);box-shadow:0 0 10px var(--neon-magenta)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:var(--font-mono);font-size:11.5px;
+  padding:8px 14px;border-radius:6px;
+  background:rgba(122,140,255,.05);
+  border:1px solid var(--border-soft);
+  color:var(--ink-1);letter-spacing:.5px;
+  transition:all .2s;
+}
+.chip:hover{
+  border-color:var(--neon-cyan);
+  color:var(--neon-cyan);
+  background:rgba(38,245,255,.07);
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-card{
+  position:relative;
+  background:linear-gradient(160deg,rgba(17,20,42,.95),rgba(11,13,24,.92));
+  border:1px solid var(--border-soft);
+  border-radius:18px;
+  padding:60px;
+  text-align:center;
+  overflow:hidden;
+}
+.contact-card::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(38,245,255,.12), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 50% 100%, rgba(255,61,165,.10), transparent 70%);
+  pointer-events:none;
+}
+.contact-card *{position:relative}
+.contact-card h2{
+  font-family:var(--font-display);
+  font-size:clamp(32px,5vw,52px);
+  color:var(--ink-0);
+  line-height:1;letter-spacing:-.5px;
+  margin-bottom:18px;
+}
+.contact-card p{
+  font-size:17px;color:var(--ink-1);
+  max-width:560px;margin:0 auto 32px;line-height:1.65;
+}
+.contact-actions{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+}
+.contact-grid{
+  margin-top:48px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  text-align:left;
+}
+.cinfo{
+  padding:18px;
+  background:rgba(6,7,13,.4);
+  border:1px solid var(--border-soft);
+  border-radius:8px;
+  transition:border-color .25s;
+}
+.cinfo:hover{border-color:var(--neon-cyan)}
+.cinfo .lbl{
+  font-family:var(--font-mono);font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--ink-2);margin-bottom:6px;
+}
+.cinfo .val{
+  font-size:14px;color:var(--ink-0);
+  word-break:break-all;
+}
+.cinfo a{color:inherit;text-decoration:none}
+.cinfo a:hover{color:var(--neon-cyan)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  padding:32px 28px;
+  border-top:1px solid var(--border-soft);
+  text-align:center;
+}
+.foot-inner{
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:14px;
+}
+.foot-inner p{
+  font-family:var(--font-mono);font-size:11.5px;
+  color:var(--ink-3);letter-spacing:1px;
+}
+.foot-inner .pix{
+  font-family:var(--font-pixel);font-size:9px;
+  color:var(--neon-gold);letter-spacing:1px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1000px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .player-card{max-width:420px;margin:0 auto}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .skill-tree{grid-template-columns:1fr 1fr}
+  .quest-grid{grid-template-columns:repeat(6,1fr)}
+  .q-large,.q-medium,.q-small,.q-wide,.q-narrow{grid-column:span 6}
+  .arsenal-grid{grid-template-columns:1fr;gap:36px}
+  .contact-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .nav{padding:14px 18px}
+  .nav-links{
+    display:none;
+    position:fixed;top:64px;left:0;right:0;
+    flex-direction:column;gap:0;
+    background:rgba(6,7,13,.96);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border-soft);
+    padding:14px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px;border-radius:6px}
+  .menu-toggle{display:block}
+
+  section{padding:80px 20px}
+  .hero{padding:110px 20px 60px}
+  .skill-tree{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .quest-grid{grid-template-columns:1fr}
+  .q-large,.q-medium,.q-small,.q-wide,.q-narrow{grid-column:span 1}
+  .timeline{padding-left:38px}
+  .timeline::before{left:11px}
+  .lvl::before{left:-32px;width:18px;height:18px}
+  .lvl::after{left:-26px;top:30px;width:12px}
+  .contact-card{padding:36px 22px}
+  .contact-grid{grid-template-columns:1fr}
+  .hero-stats{gap:16px}
+  .hero-stat .num{font-size:24px}
+}
+
+/* Reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s, transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* Selection */
+::selection{background:var(--neon-cyan);color:#06070d}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!-- ================== NAV ================== -->
+<header class="topbar">
+  <nav class="nav">
+    <a href="#top" class="brand">
+      <span class="logo-mark">AB</span>
+      <span>LEARNING ARCHITECT</span>
+    </a>
+    <button class="menu-toggle" aria-label="Menu" id="menuBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#quests">Quest Log</a>
+      <a href="#experience">Levels</a>
+      <a href="#contact" class="nav-cta">↳ START QUEST</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ================== HERO ================== -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="hud-tag"><span class="dot"></span> NOW PLAYING · Learning Experience Designer</div>
+      <h1 class="hero-title">
+        Where learning<br>
+        becomes a <span class="glitch">game worth playing</span>.
+      </h1>
+      <div class="hero-sub">// Game-based learning · Simulations · Gamified programs</div>
+      <p class="hero-lede">
+        I'm <strong style="color:var(--ink-0)">Abanoub Armanios</strong> — a Learning Experience Designer who turns
+        compliance training, leadership tracks, and onboarding journeys into immersive
+        play. Board games, business simulations, gamified missions, e-learning quests:
+        every program ships with a system, a story, and a scoreboard.
+      </p>
+      <div class="hero-cta">
+        <a href="#quests" class="btn btn-primary">ENTER QUEST LOG <span class="arrow">→</span></a>
+        <a href="#contact" class="btn btn-ghost">PRESS START · COLLAB</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">3+</div><div class="lbl">Years L&amp;D</div></div>
+        <div class="hero-stat"><div class="num">12+</div><div class="lbl">Quests Shipped</div></div>
+        <div class="hero-stat"><div class="num">5</div><div class="lbl">Skill Domains</div></div>
+        <div class="hero-stat"><div class="num">∞</div><div class="lbl">Replay Value</div></div>
+      </div>
+    </div>
+
+    <!-- Player card -->
+    <div class="player-card">
+      <div class="hud-row">
+        <span>PLAYER · LVL 27</span>
+        <span class="live">ONLINE</span>
+      </div>
+      <div class="avatar-frame">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <img src="images/profile.jpg" alt="Abanoub Armanios">
+      </div>
+      <div class="player-name">Abanoub Armanios</div>
+      <div class="player-class">CLASS · LX DESIGN LEAD</div>
+      <div class="stat-block">
+        <div class="stat">
+          <div class="stat-head"><span>Instructional Design</span><span>92</span></div>
+          <div class="bar" style="--p:92%"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-head"><span>Game-Based Learning</span><span>95</span></div>
+          <div class="bar" style="--p:95%"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-head"><span>Career &amp; Capability Mapping</span><span>85</span></div>
+          <div class="bar" style="--p:85%"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-head"><span>Facilitation &amp; Storytelling</span><span>90</span></div>
+          <div class="bar" style="--p:90%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== ABOUT ================== -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-prose reveal">
+        <div class="section-eyebrow">CHARACTER · BIO <span class="badge">CH.01</span></div>
+        <h2 class="section-title">I design learning that <span class="accent">earns engagement</span> — not demands it.</h2>
+        <p>
+          My playbook lives at the intersection of instructional design and game design.
+          Every learner is a player; every objective is a level; every behavior change
+          is a boss fight worth winning.
+        </p>
+        <p>
+          Today I'm a Learning Experience Designer at <strong style="color:var(--ink-0)">Majid Al Futtaim</strong>,
+          building structured learning journeys, mapping skill-based career pathways,
+          and integrating capability frameworks into platforms like SAP SuccessFactors.
+        </p>
+        <p>
+          Before that, at AB &amp; Associates I designed and launched programs anchored by
+          original board games and business simulations — <em>Metamorph</em>, <em>LIVON</em>,
+          <em>Artful Minds</em> — where sales merchandisers, managers, and emerging
+          leaders learn by playing the role first.
+        </p>
+        <span class="signature">// Civil Engineer turned LX Designer · MBA, Rome Business School</span>
+      </div>
+      <div class="reveal">
+        <div class="pillars">
+          <div class="pillar">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18M5 12h14M19 3v18M9 7l-2 2 2 2M15 13l2 2-2 2"/></svg></div>
+            <h3>Systems Thinking</h3>
+            <p>Behind every "fun" simulation is a tight rule-set, KPI loop, and feedback economy.</p>
+          </div>
+          <div class="pillar">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18M5 5l14 14M19 5L5 19"/></svg></div>
+            <h3>Story Craft</h3>
+            <p>Concepts stick when they ride a narrative. I write missions, scenarios, and stakes.</p>
+          </div>
+          <div class="pillar">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Performance Lens</h3>
+            <p>Programs don't end at completion certificates. They end at observable behavior change.</p>
+          </div>
+          <div class="pillar">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+            <h3>Visual Fluency</h3>
+            <p>Adobe Suite + Articulate + design discipline. Learning that looks the way it should feel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== SERVICES (Skill Tree) ================== -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">SKILL TREE <span class="badge">UNLOCKED</span></div>
+      <h2 class="section-title">What I build for <span class="accent">teams that play to win.</span></h2>
+      <p class="section-lede">
+        Six core service tracks. Pick one — or stack them into a full learning program
+        with simulations, journeys, assessments, and a brand of its own.
+      </p>
+    </div>
+
+    <div class="skill-tree">
+
+      <article class="skill reveal" data-c="1">
+        <div class="skill-num">// SKILL_01</div>
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h6M7 16h10"/></svg></div>
+        <h3>Game-Based Learning Design</h3>
+        <p>Original board games, role-plays, and gamified programs that make abstract skills physical and consequences real.</p>
+        <div class="level">LVL · MASTER</div>
+      </article>
+
+      <article class="skill reveal" data-c="2">
+        <div class="skill-num">// SKILL_02</div>
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l4-4 4 4 4-4 4 4 2-2"/><circle cx="3" cy="12" r="1.5"/><circle cx="21" cy="10" r="1.5"/></svg></div>
+        <h3>Business Simulations</h3>
+        <p>Multi-round corporate simulations where teams allocate resources, navigate change, and live the strategy before they execute it.</p>
+        <div class="level">LVL · EXPERT</div>
+      </article>
+
+      <article class="skill reveal" data-c="3">
+        <div class="skill-num">// SKILL_03</div>
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M4 19V5h4v14M12 19V9h4v10M16 19h4v-5h-4"/></svg></div>
+        <h3>Curriculum &amp; Track Design</h3>
+        <p>End-to-end learning journeys — modules, sequencing, blended formats, capstone activities — wired to competencies and KPIs.</p>
+        <div class="level">LVL · EXPERT</div>
+      </article>
+
+      <article class="skill reveal" data-c="4">
+        <div class="skill-num">// SKILL_04</div>
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 010 18M3 12h18"/></svg></div>
+        <h3>E-Learning &amp; LMS</h3>
+        <p>Interactive Articulate courses, scenario-based assessments, and LMS administration with learner-experience first.</p>
+        <div class="level">LVL · ADVANCED</div>
+      </article>
+
+      <article class="skill reveal" data-c="5">
+        <div class="skill-num">// SKILL_05</div>
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l9-3 9 3M3 6v12l9 3M21 6v12l-9 3M3 6l9 3 9-3M12 9v12"/></svg></div>
+        <h3>Career &amp; Capability Mapping</h3>
+        <p>Job role architecture, competency models, skill-based pathways — and the SuccessFactors integration to make them real.</p>
+        <div class="level">LVL · ADVANCED</div>
+      </article>
+
+      <article class="skill reveal" data-c="6">
+        <div class="skill-num">// SKILL_06</div>
+        <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v6H4zM4 14h16v6H4z"/><path d="M8 7h.01M8 17h.01"/></svg></div>
+        <h3>Assessments &amp; Diagnostics</h3>
+        <p>Employability, job-fit, and organization-fit assessments with red/yellow/green zoning and actionable management feedback.</p>
+        <div class="level">LVL · ADVANCED</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================== QUEST LOG (Portfolio) ================== -->
+<section class="quests" id="quests">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">QUEST LOG <span class="badge">11 ENTRIES</span></div>
+      <h2 class="section-title">Selected <span class="accent">missions completed.</span></h2>
+      <p class="section-lede">
+        Real programs designed for real organizations. From flagship board-game simulations
+        to leadership tracks, e-learning, and signature infographics — every quest below
+        was built end-to-end and shipped.
+      </p>
+    </div>
+
+    <div class="quest-filter reveal">
+      <button class="qfilter active" data-f="all">▣ All Quests</button>
+      <button class="qfilter" data-f="game">▶ Game-Based</button>
+      <button class="qfilter" data-f="curriculum">▶ Curriculum</button>
+      <button class="qfilter" data-f="assess">▶ Assessment</button>
+      <button class="qfilter" data-f="visual">▶ Visual / Comms</button>
+    </div>
+
+    <div class="quest-grid">
+
+      <!-- 1. METAMORPH — flagship -->
+      <article class="quest q-large featured reveal" data-c="2" data-cat="game">
+        <div class="quest-img">
+          <span class="quest-tag">BOARD GAME · SIMULATION</span>
+          <span class="quest-rarity">★ LEGENDARY</span>
+          <img src="images/quest-metamorph.jpg" alt="Metamorph Business Simulation">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">METAMORPH — Change Management Simulation</div>
+          <p class="quest-desc">
+            A large-format board game built around a B2C-to-B2B pivot. Players step into manager roles,
+            allocate resources, navigate stakeholder resistance, and steer their company through change.
+            KPIs span employee satisfaction, productivity, time-to-adapt, and adoption.
+          </p>
+          <div class="quest-meta">
+            <span>Board Game</span><span>Change Mgmt</span><span>KPI System</span><span>Multi-Team</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. LIVON -->
+      <article class="quest q-medium reveal" data-c="3" data-cat="game">
+        <div class="quest-img">
+          <span class="quest-tag">SIMULATION · ROADMAP</span>
+          <span class="quest-rarity">★ EPIC</span>
+          <img src="images/quest-learning-tools.jpg" alt="LIVON Business Simulation">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">LIVON — Customer Service Simulation Track</div>
+          <p class="quest-desc">
+            A three-module program (Pro-active Cooperation → Art of Customer Service → LIVON Simulation)
+            that blends reading, writing, role-play and a final business simulation with group presentation.
+          </p>
+          <div class="quest-meta">
+            <span>3-Module Track</span><span>Role-play</span><span>Business Sim</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. ARTFUL MINDS -->
+      <article class="quest q-wide reveal" data-c="5" data-cat="curriculum">
+        <div class="quest-img">
+          <span class="quest-tag">LEADERSHIP TRACK · 5 MODULES</span>
+          <span class="quest-rarity">★ EPIC</span>
+          <img src="images/quest-track.jpg" alt="Artful Minds leadership track">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">ARTFUL MINDS — Human Skills Leadership Program</div>
+          <p class="quest-desc">
+            Five-month track for sales merchandisers stepping into leadership: Communication Code,
+            Awareness Adventure, Do It Smart, Time Wiser, Do It Right. Each module ends in an
+            interactive activity — role-play, simulation, gamified day, or game-based learning capstone.
+          </p>
+          <div class="quest-meta">
+            <span>5 Modules</span><span>Leadership</span><span>Soft Skills</span><span>Blended</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Q1-Q4 leadership track -->
+      <article class="quest q-narrow reveal" data-c="1" data-cat="curriculum">
+        <div class="quest-img">
+          <span class="quest-tag">QUARTERLY TRACK</span>
+          <span class="quest-rarity">★ RARE</span>
+          <img src="images/quest-curriculum.jpg" alt="Quarterly leadership track">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">Q1–Q4 Leadership Development Track</div>
+          <p class="quest-desc">
+            Four-quarter leadership progression: Do It Strategically → Lead &amp; Inspire → Smart &amp; Authentic → Do It Smart.
+          </p>
+          <div class="quest-meta">
+            <span>Strategy</span><span>Coaching</span><span>EQ</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Assessment -->
+      <article class="quest q-large reveal" data-c="3" data-cat="assess">
+        <div class="quest-img">
+          <span class="quest-tag">DIAGNOSTIC · 20-Q ASSESSMENT</span>
+          <span class="quest-rarity">★ EPIC</span>
+          <img src="images/quest-assessment.jpg" alt="Employability assessment">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">Employability &amp; Fit Diagnostic</div>
+          <p class="quest-desc">
+            A 20-question online assessment scoring three traits — Employability, Job Fit, Organization
+            Fit — across red / yellow / green zones. Built to reduce turnover, drive coaching plans,
+            and equip management with concrete next-step recommendations.
+          </p>
+          <div class="quest-meta">
+            <span>Assessment</span><span>Hiring</span><span>Zoned Scoring</span><span>Mgmt Feedback</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Curriculum decks -->
+      <article class="quest q-medium reveal" data-c="4" data-cat="curriculum">
+        <div class="quest-img">
+          <span class="quest-tag">CURRICULUM · DECKS</span>
+          <span class="quest-rarity">★ RARE</span>
+          <img src="images/quest-timemgmt.jpg" alt="Manage time effectively module">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">Manage Time Effectively · Module Design</div>
+          <p class="quest-desc">
+            Standalone module on hurry sickness, prioritization, and energy management — with
+            workbook, slides, and hands-on exercises tracked through a Trello-based action plan.
+          </p>
+          <div class="quest-meta">
+            <span>Time Management</span><span>Workbook</span><span>Action Plan</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Proposals -->
+      <article class="quest q-medium reveal" data-c="2" data-cat="curriculum">
+        <div class="quest-img">
+          <span class="quest-tag">PROGRAM PROPOSAL</span>
+          <span class="quest-rarity">★ RARE</span>
+          <img src="images/quest-proposals.jpg" alt="Wellness program proposals">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">Let There Be Light — Corporate Wellness Program</div>
+          <p class="quest-desc">
+            Multi-workshop proposal linking Self → Relationships → Body → Sleep → Productivity → Money.
+            Reinforced by a companion mobile app for daily practice and game-based action planning.
+          </p>
+          <div class="quest-meta">
+            <span>Wellness</span><span>Blended</span><span>Mobile App</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Handouts -->
+      <article class="quest q-narrow reveal" data-c="5" data-cat="visual">
+        <div class="quest-img">
+          <span class="quest-tag">HANDOUTS · LEADER OF NOW</span>
+          <span class="quest-rarity">★ UNCOMMON</span>
+          <img src="images/quest-handouts.jpg" alt="Leader of now handouts">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">The Leader of Now · Handout Series</div>
+          <p class="quest-desc">
+            Hands-on activities, leadership styles matrix, communication channels, and the feedback-sandwich coaching technique.
+          </p>
+          <div class="quest-meta">
+            <span>Handouts</span><span>Leadership</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. Infographics -->
+      <article class="quest q-wide reveal" data-c="3" data-cat="visual">
+        <div class="quest-img">
+          <span class="quest-tag">SIGNATURE INFOGRAPHICS</span>
+          <span class="quest-rarity">★ EPIC</span>
+          <img src="images/quest-infographics.jpg" alt="Signature infographics collection">
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">Signature Learning Infographics</div>
+          <p class="quest-desc">
+            A library of original infographics — Law of Effect, Power of Being Yourself, Focus Matters,
+            Objectivity vs Subjectivity, Fixed vs Growth Mindset, Break the Rule. Visual atomic units that
+            travel from LinkedIn into trainer decks and learner workbooks.
+          </p>
+          <div class="quest-meta">
+            <span>Visual Design</span><span>LinkedIn Series</span><span>Workshop Asset</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. SuccessFactors -->
+      <article class="quest q-medium reveal" data-c="4" data-cat="curriculum">
+        <div class="quest-img" style="background:linear-gradient(135deg,#0f1430,#1a2348)">
+          <span class="quest-tag">CAREER ARCHITECTURE</span>
+          <span class="quest-rarity">★ EPIC</span>
+          <!-- placeholder visual -->
+          <div style="position:absolute;inset:0;display:grid;place-items:center;color:var(--neon-cyan);">
+            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.85">
+              <rect x="15" y="20" width="90" height="80" rx="6"/>
+              <path d="M30 40h60M30 55h45M30 70h60M30 85h30"/>
+              <circle cx="100" cy="85" r="8" fill="currentColor" opacity=".25"/>
+              <circle cx="100" cy="85" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">Career Pathway Architecture · MAF</div>
+          <p class="quest-desc">
+            Skill-based career pathways and role mapping integrated into SAP SuccessFactors —
+            supporting internal mobility, job rotations, and structured development at scale.
+          </p>
+          <div class="quest-meta">
+            <span>SuccessFactors</span><span>Career Mapping</span><span>Talent Mobility</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11. KUN App -->
+      <article class="quest q-narrow reveal" data-c="1" data-cat="curriculum">
+        <div class="quest-img" style="background:linear-gradient(135deg,#0c1a2a,#0f3340)">
+          <span class="quest-tag">MOBILE APP CONCEPT</span>
+          <span class="quest-rarity">★ UNCOMMON</span>
+          <div style="position:absolute;inset:0;display:grid;place-items:center;color:var(--neon-cyan);">
+            <svg width="100" height="140" viewBox="0 0 100 140" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.85">
+              <rect x="15" y="10" width="70" height="120" rx="10"/>
+              <circle cx="50" cy="20" r="1.5" fill="currentColor"/>
+              <path d="M30 50h40M30 65h30M30 95l5 5 10-15"/>
+              <rect x="30" y="80" width="40" height="20" rx="3" opacity=".4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="quest-body">
+          <div class="quest-title">KUN — Daily Practice Companion</div>
+          <p class="quest-desc">
+            Mobile app concept that extends classroom programs into daily reinforcement habits.
+          </p>
+          <div class="quest-meta">
+            <span>Mobile</span><span>Reinforcement</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================== EXPERIENCE / LEVELS ================== -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">PROGRESSION · CAREER LOG <span class="badge">LVL 27</span></div>
+      <h2 class="section-title">Levels <span class="accent">cleared.</span></h2>
+      <p class="section-lede">From civil engineering to learning experience design — every role added a stat.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="lvl reveal" data-c="1">
+        <div class="lvl-num">// LVL 04 · CURRENT</div>
+        <div class="lvl-head">
+          <div>
+            <h3>Majid Al Futtaim</h3>
+            <div class="role">Learning Experience Designer</div>
+          </div>
+          <div class="date">MAR 2025 — PRESENT</div>
+        </div>
+        <ul>
+          <li>Designing structured learning journeys aligned with functional &amp; leadership competencies.</li>
+          <li>Mapping roles and skill-based career pathways across business units.</li>
+          <li>Integrating career architecture into SAP SuccessFactors.</li>
+          <li>Driving internal talent mobility, job rotations, and development mapping.</li>
+        </ul>
+      </div>
+
+      <div class="lvl reveal" data-c="2">
+        <div class="lvl-num">// LVL 03</div>
+        <div class="lvl-head">
+          <div>
+            <h3>AB &amp; Associates</h3>
+            <div class="role">Instructional Designer</div>
+          </div>
+          <div class="date">JAN 2023 — 2024</div>
+        </div>
+        <ul>
+          <li>Designed game-based learning simulations and gamified programs end-to-end.</li>
+          <li>Built training materials, participant manuals, and Articulate e-learning courses.</li>
+          <li>LMS administration and learner analytics.</li>
+          <li>OD consulting on succession planning; SME interviews for technical training.</li>
+        </ul>
+      </div>
+
+      <div class="lvl reveal" data-c="3">
+        <div class="lvl-num">// LVL 02</div>
+        <div class="lvl-head">
+          <div>
+            <h3>Huawei CBG</h3>
+            <div class="role">Retail Operations Specialist</div>
+          </div>
+          <div class="date">NOV 2022 — MAY 2023</div>
+        </div>
+        <ul>
+          <li>Operational execution and retail strategy alignment.</li>
+          <li>Training and onboarding documentation for in-store teams.</li>
+        </ul>
+      </div>
+
+      <div class="lvl reveal" data-c="4">
+        <div class="lvl-num">// LVL 01 · ORIGIN</div>
+        <div class="lvl-head">
+          <div>
+            <h3>Beyond Tech</h3>
+            <div class="role">Technical Office Engineer</div>
+          </div>
+          <div class="date">2021 — 2022</div>
+        </div>
+        <ul>
+          <li>Civil engineering foundation — the systems thinking that still shapes my learning design today.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================== ARSENAL ================== -->
+<section class="arsenal">
+  <div class="section-inner">
+    <div class="arsenal-grid">
+      <div class="arsenal-block reveal">
+        <h4>EQUIPPED · TOOLS &amp; SYSTEMS</h4>
+        <div class="chips">
+          <span class="chip">SAP SuccessFactors</span>
+          <span class="chip">Adobe Articulate 360</span>
+          <span class="chip">Adobe Photoshop</span>
+          <span class="chip">Adobe Illustrator</span>
+          <span class="chip">Adobe InDesign</span>
+          <span class="chip">PowerPoint · Keynote</span>
+          <span class="chip">Excel · Sheets</span>
+          <span class="chip">Trello</span>
+          <span class="chip">LMS Administration</span>
+        </div>
+      </div>
+      <div class="arsenal-block b2 reveal">
+        <h4>FRAMEWORKS &amp; APPROACHES</h4>
+        <div class="chips">
+          <span class="chip">Game-Based Learning</span>
+          <span class="chip">Business Simulation Design</span>
+          <span class="chip">Competency Modeling</span>
+          <span class="chip">Adult Learning Principles</span>
+          <span class="chip">Career Pathway Mapping</span>
+          <span class="chip">TNA · Needs Analysis</span>
+          <span class="chip">Kirkpatrick Evaluation</span>
+          <span class="chip">In-depth Interviews</span>
+          <span class="chip">Storytelling for L&amp;D</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== CONTACT ================== -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-card reveal">
+      <div class="section-eyebrow" style="justify-content:center">START QUEST <span class="badge">PRESS START</span></div>
+      <h2>Got a learning <span style="color:var(--neon-cyan)">boss fight</span> ahead?</h2>
+      <p>
+        Onboarding journey, leadership track, gamified program, business simulation, or
+        career architecture initiative — let's design the next quest together.
+      </p>
+      <div class="contact-actions">
+        <a href="mailto:abanobmaged311@gmail.com" class="btn btn-primary">
+          ▶ EMAIL ME
+        </a>
+        <a href="https://www.linkedin.com/in/abanoub-armanios/" target="_blank" rel="noopener" class="btn btn-ghost">
+          ◇ LINKEDIN
+        </a>
+      </div>
+      <div class="contact-grid">
+        <div class="cinfo">
+          <div class="lbl">EMAIL</div>
+          <div class="val"><a href="mailto:abanobmaged311@gmail.com">abanobmaged311@gmail.com</a></div>
+        </div>
+        <div class="cinfo">
+          <div class="lbl">PHONE</div>
+          <div class="val"><a href="tel:+201126294115">+20 112 629 4115</a></div>
+        </div>
+        <div class="cinfo">
+          <div class="lbl">LOCATION</div>
+          <div class="val">Cairo, Egypt</div>
+        </div>
+        <div class="cinfo">
+          <div class="lbl">LINKEDIN</div>
+          <div class="val"><a href="https://www.linkedin.com/in/abanoub-armanios/" target="_blank" rel="noopener">/in/abanoub-armanios</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== FOOTER ================== -->
+<footer>
+  <div class="foot-inner">
+    <p>© 2026 Abanoub Armanios — Designed for play, built for impact.</p>
+    <p class="pix">▣ GAME OVER · CONTINUE? ▣</p>
+  </div>
+</footer>
+
+<script>
+/* ============= Mobile menu ============= */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ============= Reveal-on-scroll ============= */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: .12, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ============= Quest filter ============= */
+const filters = document.querySelectorAll('.qfilter');
+const quests = document.querySelectorAll('.quest');
+filters.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filters.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.f;
+    quests.forEach(q => {
+      const show = f === 'all' || q.dataset.cat === f;
+      q.style.display = show ? '' : 'none';
+    });
+  });
+});
+</script>
+
+</body>
+</html>
